@@ -24,7 +24,20 @@ pipeline {
         stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv('SonarQube') {
-                    sh './mvnw sonar:sonar -Dsonar.projectKey=cicd-demo'
+                    withCredentials([
+                        string(
+                            credentialsId: 'sonar-token',
+                            variable: 'SONAR_TOKEN'
+                        )
+                    ]) {
+                        sh '''
+                            echo "SonarQube URL: $SONAR_HOST_URL"
+
+                            ./mvnw sonar:sonar \
+                                -Dsonar.projectKey=cicd-demo \
+                                -Dsonar.token=$SONAR_TOKEN
+                        '''
+                    }
                 }
             }
         }
