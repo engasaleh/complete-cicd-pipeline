@@ -30,7 +30,7 @@ pipeline {
                     )
                 ]) {
                     sh '''
-                        ./mvnw sonar:sonar \
+                        ./mvnw clean verify sonar:sonar \
                             -Dsonar.projectKey=cicd-demo \
                             -Dsonar.host.url=http://localhost:9000 \
                             -Dsonar.token="$SONAR_TOKEN"
