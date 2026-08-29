@@ -24,7 +24,11 @@ pipeline {
         stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv('SonarQube') {
-                    sh './mvnw sonar:sonar -Dsonar.projectKey=cicd-demo'
+                    sh 'mvn clean verify sonar:sonar \
+			  -Dsonar.projectKey=cicd-demo \
+			  -Dsonar.host.url=http://localhost:9000 \
+			  -Dsonar.login=sqp_2a9b5c1a75399215b8aa5b583b1be21646201fa9
+			'
                 }
             }
         }
