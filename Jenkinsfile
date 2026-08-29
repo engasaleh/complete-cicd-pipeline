@@ -49,6 +49,21 @@ pipeline {
                 }
             }
         }
+
+        stage('Docker Build') {
+            steps {
+                sh '''
+                    echo "Building Docker image..."
+
+                    docker build \
+                        -t cicd-demo:${BUILD_NUMBER} \
+                        -t cicd-demo:latest \
+                        .
+
+                    echo "Docker image built successfully!"
+                '''
+            }
+        }
     }
 
     post {
