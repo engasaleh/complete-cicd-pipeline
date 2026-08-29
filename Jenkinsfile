@@ -23,20 +23,18 @@ pipeline {
 
         stage('SonarQube Analysis') {
             steps {
-                withSonarQubeEnv('SonarQube') {
-                    withCredentials([
-                        string(
-                            credentialsId: 'sonarqube-token',
-                            variable: 'SONAR_TOKEN'
-                        )
-                    ]) {
-                        sh '''
-                            ./mvnw sonar:sonar \
-                                -Dsonar.projectKey=cicd-demo \
-                                -Dsonar.host.url="$SONAR_HOST_URL" \
-                                -Dsonar.token="$SONAR_TOKEN"
-                        '''
-                    }
+                withCredentials([
+                    string(
+                        credentialsId: 'sonarqube-token',
+                        variable: 'SONAR_TOKEN'
+                    )
+                ]) {
+                    sh '''
+                        ./mvnw sonar:sonar \
+                            -Dsonar.projectKey=cicd-demo \
+                            -Dsonar.host.url=http://localhost:9000 \
+                            -Dsonar.token="$SONAR_TOKEN"
+                    '''
                 }
             }
         }
