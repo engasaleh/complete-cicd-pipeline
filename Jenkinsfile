@@ -40,10 +40,10 @@ pipeline {
 
                             echo "Running SonarQube analysis..."
 
-                            ./mvnw clean verify sonar:sonar \
+                            ./mvnw sonar:sonar \
                                 -Dsonar.projectKey=cicd-demo \
                                 -Dsonar.host.url=http://localhost:9000 \
-                                -Dsonar.login="$SONAR_TOKEN"
+                                -Dsonar.token="$SONAR_TOKEN"
                         '''
                     }
                 }
