@@ -64,6 +64,19 @@ pipeline {
                 '''
             }
         }
+
+        stage('Trivy Security Scan') {
+            steps {
+                sh '''
+                    echo "Scanning Docker image with Trivy..."
+
+                    trivy image \
+                        --severity HIGH,CRITICAL \
+                        --exit-code 1 \
+                        cicd-demo:${BUILD_NUMBER}
+                '''
+            }
+        }
     }
 
     post {
