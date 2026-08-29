@@ -26,16 +26,15 @@ pipeline {
                 withSonarQubeEnv('SonarQube') {
                     withCredentials([
                         string(
-                            credentialsId: 'sonar-token',
+                            credentialsId: 'sonarqube-token',
                             variable: 'SONAR_TOKEN'
                         )
                     ]) {
                         sh '''
-                            echo "SonarQube URL: $SONAR_HOST_URL"
-
                             ./mvnw sonar:sonar \
                                 -Dsonar.projectKey=cicd-demo \
-                                -Dsonar.token=$SONAR_TOKEN
+                                -Dsonar.host.url="$SONAR_HOST_URL" \
+                                -Dsonar.token="$SONAR_TOKEN"
                         '''
                     }
                 }
